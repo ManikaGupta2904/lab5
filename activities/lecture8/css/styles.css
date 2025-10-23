@@ -1,0 +1,166 @@
+
+body {
+    font-family: 'Helvetica', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #2c3e50;
+    background-color: #f1f2f6;
+}
+
+
+h1, h2, h3 {
+    font-family: Futura, Helvetica, Arial, sans-serif;
+    color: #34495e;
+}
+
+h1 {
+    font-size: 2em;
+    float: left;
+    width: 45%;
+}
+
+h1 a {
+    text-decoration: none;
+    color: #2980b9;
+}
+
+h1 a img {
+    border: none; 
+}
+
+h2 {
+    font-size: 1.5em;
+}
+
+h3 {
+    font-size: 1.2em;
+}
+
+
+p.why, p.disclaimer {
+    font-size: .8em;
+    font-style: italic;
+}
+
+p.create {
+    font-style: italic;
+    padding-top: 1em;
+    border-top: solid #ecf0f1 thin;
+}
+
+p.create a, p.create a:link, p.create a:visited {
+    text-decoration: none;
+    color: #2980b9;
+}
+p.create a:hover, p.create a:active {
+    border-bottom: solid #2980b9 thin;
+}
+
+hr {
+    display: none;
+}
+
+nav { 
+    margin-top: 20px;
+    float: left;
+    width: 45%;
+}
+
+nav ul {
+    float: right;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    list-style-position: inside;
+    list-style: none;
+}
+
+nav ul li {
+    float: left;
+    margin-right: 1em;
+}
+
+nav ul li a, nav ul li a:link, nav ul li a:visited {
+    float: left;
+    display: block;
+    padding: 1em;
+    background: #2980b9;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+nav ul li a:hover, nav ul li a:active {
+    background: #3498db;
+    color: #ecf0f1;
+}
+
+input {
+    padding: 1em;
+    font-family: Arial, sans-serif;
+    font-style: italic;
+    width: 200px;
+    border: solid #ddd thin;
+    color: #2c3e50;
+    background: #ecf0f1;
+}
+
+input:focus {
+    background: #fff;
+}
+
+input[type="button"] {
+    margin: 5px;
+    padding: 10px 15px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #16a085;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+}
+
+input[type="button"]:hover {
+    background-color: #bc1a66;
+}
+
+
+#wrapper {
+    padding: 10px;
+    width: 1024px;
+    margin: 20px auto;
+    background: #fff;
+    border: solid #eee 2px;
+}
+
+header {
+    width: 100%;
+    float: left;
+    padding-top: 30px;
+}
+
+header:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+#col_1 {
+    width: 45%;
+    float: left;
+    margin-right: 2em;
+}
+
+#col_2 {
+    width: 50%;
+    float: left;
+}
+
+#wrapper:after {
+    content: "";
+    display: table;
+    clear: both;
+}
