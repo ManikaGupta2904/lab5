@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dalhousie Food Management</title>
+    
+    <style>
+      
+        body {
+            font-family: 'Helvetica', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #2c3e50;
+            background-color: #f1f2f6;
+        }
+
+        h1, h2, h3 {
+            font-family: Futura, Helvetica, Arial, sans-serif;
+            color: #34495e;
+        }
+
+        h1 {
+            font-size: 2em;
+            float: left;
+            width: 55%;
+        }
+
+        h1 img {
+            vertical-align: middle;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        h2 {
+            font-size: 1.5em;
+        }
+
+        nav { 
+            margin-top: 20px;
+            float: left;
+            width: 40%;
+        }
+
+        nav ul {
+            float: right;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        nav ul li {
+            float: left;
+            margin-right: 1em;
+        }
+
+        nav ul li a, nav ul li a:link, nav ul li a:visited {
+            float: left;
+            display: block;
+            padding: 1em;
+            background: #2980b9;
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav ul li a:hover, nav ul li a:active {
+            background: #3498db;
+            color: #ecf0f1;
+        }
+
+        input[type="text"], input[type="number"] {
+            padding: 1em;
+            font-family: Arial, sans-serif;
+            font-style: italic;
+            width: 200px;
+            border: solid #ddd thin;
+            color: #2c3e50;
+            background: #ecf0f1;
+            margin-bottom: 5px;
+        }
+
+        input:focus {
+            background: #fff;
+        }
+
+        input[type="button"], button {
+            margin: 5px;
+            padding: 10px 15px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #16a085;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+        }
+
+        input[type="button"]:hover, button:hover {
+            background-color: #bc1a66;
+        }
+
+        #wrapper {
+            padding: 10px;
+            width: 1024px;
+            margin: 20px auto;
+            background: #fff;
+            border: solid #eee 2px;
+        }
+
+        header {
+            width: 100%;
+            float: left;
+            padding-top: 20px;
+        }
+
+        header:after, #wrapper:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* ---------- Inventory System Styles ---------- */
+        #inventoryControls, #inventorySearch, #inventoryListSection, #inventoryTotal {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        #inventoryList .item {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            background-color: #fff;
+            border-radius: 4px;
+        }
+
+        #inventoryList .item button {
+            float: right;
+            background-color: #e74c3c;
+        }
+
+        #inventoryList .item button:hover {
+            background-color: #c0392b;
+        }
+
+        #inventoryTotal p {
+            font-weight: bold;
+            margin-top: 10px;
+            color: #16a085;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <h1>
+                <img src="images/Dal_Logo.png" alt="Dalhousie University Logo">
+                Dalhousie Food Management
+            </h1>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Inventory</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section id="greetingSection">
+            <h2 id="greeting"></h2>
+        </section>
+
+        <section id="inventoryControls">
+            <h2>Add New Food Item</h2>
+            <input type="text" id="itemName" placeholder="Name">
+            <input type="text" id="itemType" placeholder="Category (e.g., Fruit, Dairy)">
+            <input type="number" id="itemPrice" placeholder="Price ($)">
+            <input type="number" id="itemQuantity" placeholder="Quantity">
+            <input type="text" id="itemDescription" placeholder="Description">
+            <button onclick="addItemFromInput()">Add Item</button>
+        </section>
+
+        <section id="inventorySearch">
+            <h2>Search Inventory</h2>
+            <input type="text" id="searchQuery" placeholder="Search by name or category">
+            <button onclick="searchItemsFromInput()">Search</button>
+        </section>
+
+        <section id="inventoryListSection">
+            <h2>Food Inventory</h2>
+            <div id="inventoryList"></div>
+        </section>
+
+        <section id="inventoryTotal">
+            <button onclick="calculateTotalValue()">Calculate Total Inventory Value</button>
+            <p id="totalValue"></p>
+        </section>
+    </div>
+
+    <script>
+        // ---------- Greeting ----------
+        const hour = new Date().getHours();
+        const greetingElement = document.getElementById("greeting");
+
+        if (hour < 12) {
+            greetingElement.textContent = "Good Morning!";
+        } else if (hour < 15) {
+            greetingElement.textContent = "Hey! I think we are in class!";
+        } else {
+            greetingElement.textContent = "Welcome!";
+        }
+
+        // ---------- Food Inventory ----------
+        let inventory = [
+            { name: "Apple", type: "Fruit", price: 2, quantity: 50, description: "Fresh red apples" },
+            { name: "Banana", type: "Fruit", price: 1, quantity: 100, description: "Ripe bananas" },
+            { name: "Milk", type: "Dairy", price: 3, quantity: 30, description: "2L whole milk" },
+            { name: "Cheese", type: "Dairy", price: 5, quantity: 20, description: "Cheddar cheese block" },
+            { name: "Bread", type: "Bakery", price: 2, quantity: 40, description: "Whole wheat bread" },
+            { name: "Eggs", type: "Dairy", price: 4, quantity: 60, description: "Dozen eggs" },
+            { name: "Tomato", type: "Vegetable", price: 1.5, quantity: 70, description: "Fresh tomatoes" },
+            { name: "Carrot", type: "Vegetable", price: 1, quantity: 80, description: "Organic carrots" }
+        ];
+
+        function listItems(items = inventory) {
+            const container = document.getElementById("inventoryList");
+            container.innerHTML = "";
+
+            items.forEach(item => {
+                const div = document.createElement("div");
+                div.className = "item";
+                div.innerHTML = `<strong>${item.name}</strong> (${item.type}) - $${item.price}, Qty: ${item.quantity} <br> ${item.description} 
+                <button onclick="removeItem('${item.name}')">Remove</button>`;
+                container.appendChild(div);
+            });
+        }
+
+        function addItemFromInput() {
+            const newItem = {
+                name: document.getElementById("itemName").value,
+                type: document.getElementById("itemType").value,
+                price: Number(document.getElementById("itemPrice").value),
+                quantity: Number(document.getElementById("itemQuantity").value),
+                description: document.getElementById("itemDescription").value
+            };
+
+            if (!newItem.name || !newItem.type || isNaN(newItem.price) || isNaN(newItem.quantity)) {
+                alert("Please fill in all fields correctly!");
+                return;
+            }
+
+            inventory.push(newItem);
+            listItems();
+        }
+
+        function removeItem(itemName) {
+            inventory = inventory.filter(item => item.name.toLowerCase() !== itemName.toLowerCase());
+            listItems();
+        }
+
+        function searchItemsFromInput() {
+            const query = document.getElementById("searchQuery").value.toLowerCase();
+            const results = inventory.filter(item => 
+                item.name.toLowerCase().includes(query) || 
+                item.type.toLowerCase().includes(query)
+            );
+            listItems(results);
+        }
+
+        function calculateTotalValue() {
+            const total = inventory.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById("totalValue").textContent = `Total Inventory Value: $${total}`;
+        }
+
+        // Initialize inventory list
+        listItems();
+    </script>
+</body>
+</html>
